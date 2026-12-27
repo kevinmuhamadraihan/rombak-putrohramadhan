@@ -1,24 +1,14 @@
-/* Halaman tetap bisa dibaca tanpa file ini. JavaScript hanya menambah:
-   1. Tautan WhatsApp   2. Menu HP   3. Rak koleksi   4. Gambar besar */
+/* Halaman tetap lengkap tanpa file ini. JavaScript hanya mengatur:
+   1. Menu di HP   2. Jendela foto besar */
 
-// 1. TAUTAN WHATSAPP -------------------------------------------------
-// Pakai kode negara tanpa tanda + dan tanpa 0 di depan, misalnya 62812xxxxxxxx.
-const NOMOR_WA = "6280000000000";
-
-document.querySelectorAll("[data-wa]").forEach((tautan) => {
-  tautan.href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(tautan.dataset.wa)}`;
-  tautan.target = "_blank";
-  tautan.rel = "noopener";
-});
-
-// 2. MENU HP ---------------------------------------------------------
+// 1. MENU DI HP ------------------------------------------------------
 const tombolMenu = document.querySelector(".tombol-menu");
 const menu = document.querySelector("#menu");
 
 function aturMenu(buka) {
   menu.classList.toggle("terbuka", buka);
   tombolMenu.setAttribute("aria-expanded", buka);
-  tombolMenu.textContent = buka ? "Tutup" : "Menu";
+  tombolMenu.textContent = buka ? "Close" : "Menu";
 }
 
 tombolMenu.addEventListener("click", () => {
@@ -36,56 +26,34 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// 3. RAK KOLEKSI -----------------------------------------------------
-const rak = document.querySelector(".rak");
-const geser = document.querySelector(".geser");
-const [kiri, kanan] = geser.querySelectorAll("button");
-
-function perbaruiGeser() {
-  const sisa = rak.scrollWidth - rak.clientWidth;
-  geser.hidden = sisa < 2;
-  kiri.disabled = rak.scrollLeft < 2;
-  kanan.disabled = rak.scrollLeft > sisa - 2;
-}
-
-geser.addEventListener("click", (e) => {
-  const arah = Number(e.target.dataset.geser);
-  if (!arah) return;
-  const diam = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  rak.scrollBy({ left: arah * rak.clientWidth * 0.8, behavior: diam ? "auto" : "smooth" });
-});
-
-rak.addEventListener("scroll", perbaruiGeser, { passive: true });
-window.addEventListener("resize", perbaruiGeser);
-perbaruiGeser();
-
-// 4. GAMBAR BESAR ----------------------------------------------------
+// 2. JENDELA FOTO BESAR ----------------------------------------------
 const jendela = document.querySelector(".lihat");
-const gambarBesar = jendela.querySelector("img");
-const judul = jendela.querySelector("p");
-const daftar = [...document.querySelectorAll(".petak a")];
+const fotoBesar = jendela.querySelector("img");
+let daftar = []; // foto-foto di galeri yang sedang dibuka
 let urutan = 0;
 
 function tampilkan(i) {
   urutan = (i + daftar.length) % daftar.length; // dari yang terakhir kembali ke awal
-  const tautan = daftar[urutan];
-  gambarBesar.src = tautan.href;
-  gambarBesar.alt = tautan.querySelector("img").alt;
-  judul.textContent = tautan.dataset.judul;
+  fotoBesar.src = daftar[urutan].href;
+  fotoBesar.alt = daftar[urutan].querySelector("img").alt;
 }
 
-daftar.forEach((tautan, i) => {
-  tautan.addEventListener("click", (e) => {
-    e.preventDefault();
-    tampilkan(i);
-    jendela.showModal();
+document.querySelectorAll(".galeri").forEach((galeri) => {
+  const tautan = [...galeri.querySelectorAll("a")];
+  tautan.forEach((a, i) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      daftar = tautan;
+      tampilkan(i);
+      jendela.showModal();
+    });
   });
 });
 
 jendela.addEventListener("click", (e) => {
   const arah = Number(e.target.dataset.arah);
   if (arah) tampilkan(urutan + arah);
-  // Klik tombol Tutup, atau klik area gelap di luar jendela
+  // Klik tombol Close, atau klik area gelap di luar foto
   if (e.target === jendela || "tutup" in e.target.dataset) jendela.close();
 });
 
