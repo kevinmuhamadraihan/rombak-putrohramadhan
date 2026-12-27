@@ -1,0 +1,619 @@
+/* ==================================================================
+   Daftar isi:
+   1. Font dan variabel        6. Desain (petak) dan foto besar
+   2. Dasar                    7. Koleksi (rak geser)
+   3. Kepala dan menu          8. Video dan klien
+   4. Hero (kain digantung)    9. Kontak
+   5. Tentang                 10. Jendela gambar besar
+
+   Gaya dasar ditulis untuk HP. Layar lebar diatur di dalam
+   @media (min-width: ...) pada tiap bagian.
+   ================================================================== */
+
+/* 1. FONT DAN VARIABEL ============================================= */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --nila: #1b2550;        /* biru tua: teks dan latar gelap */
+  --nila-muda: #c9d3ec;   /* teks di atas biru tua */
+  --kunyit: #e3ab35;      /* garis fokus dan tombol terang */
+  --putih: #ffffff;
+  --garis: #d5d9e4;
+
+  /* clamp(paling kecil, ikut lebar layar, paling besar) */
+  --tepi: clamp(1.25rem, 4vw, 4rem);
+  --jarak: clamp(4rem, 9vw, 8rem);
+  --h1: clamp(2.75rem, 6.2vw, 5.75rem);
+  --h2: clamp(2rem, 4vw, 3.5rem);
+  --tinggi-kepala: 4.5rem;
+}
+
+/* 2. DASAR ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--tinggi-kepala);
+}
+
+body {
+  margin: 0;
+  background: var(--putih);
+  color: var(--nila);
+  font: 400 1.0625rem/1.6 "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  word-spacing: 0.06em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--h1); }
+h2 { font-size: var(--h2); }
+
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--kunyit);
+  outline-offset: 3px;
+}
+
+.bagian {
+  padding: var(--jarak) var(--tepi) 0;
+}
+
+.tombol {
+  display: inline-block;
+  padding: 0.85rem 1.5rem;
+  background: var(--nila);
+  color: var(--putih);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tombol:hover {
+  background: #2b3a78;
+}
+
+.lewati {
+  position: absolute;
+  left: -999px;
+  z-index: 20;
+  padding: 0.75rem 1rem;
+  background: var(--kunyit);
+}
+
+.lewati:focus {
+  left: 0;
+}
+
+/* 3. KEPALA DAN MENU =============================================== */
+.kepala {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--tinggi-kepala);
+  padding: 0 var(--tepi);
+  background: var(--putih);
+  border-bottom: 1px solid var(--garis);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.tombol-menu {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  background: none;
+  border: 1px solid var(--nila);
+  font-weight: 600;
+}
+
+.menu {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: none;
+  padding: 0.5rem var(--tepi) 1.5rem;
+  background: var(--putih);
+  border-bottom: 1px solid var(--garis);
+}
+
+.menu.terbuka {
+  display: grid;
+}
+
+.menu a {
+  padding: 0.75rem 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 800px) {
+  .tombol-menu {
+    display: none;
+  }
+
+  .menu {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .menu a {
+    padding: 0.5rem 0;
+    font-size: 1rem;
+  }
+
+  .menu .menu-kontak {
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--nila);
+  }
+}
+
+/* 4. HERO (KAIN DIGANTUNG) ========================================= */
+.hero {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.hero-teks {
+  order: 2;
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+  padding: 0 var(--tepi);
+}
+
+.hero-teks p {
+  max-width: 34ch;
+  font-size: 1.1875rem;
+}
+
+.jemuran {
+  display: flex;
+  gap: clamp(0.4rem, 1vw, 1rem);
+  height: 58svh;
+  min-height: 20rem;
+  padding: 0 var(--tepi);
+}
+
+/* Tiap kain beda panjang. --benang adalah warna rumbai di ujungnya. */
+.kain {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  transition: flex-grow 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.kain-1 { height: 82%; --benang: #1b2550; }
+.kain-2 { height: 95%; --benang: #a12b2f; }
+.kain-3 { height: 68%; --benang: #2f5d4a; }
+.kain-4 { height: 88%; --benang: #8f9bbd; }
+
+.kain img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kain::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: clamp(0.9rem, 2vw, 1.6rem);
+  background: repeating-linear-gradient(90deg, var(--benang) 0 2px, transparent 2px 6px);
+}
+
+@media (hover: hover) {
+  .kain:hover {
+    flex-grow: 1.9;
+  }
+}
+
+@media (min-width: 800px) {
+  .hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 0;
+    min-height: calc(100svh - var(--tinggi-kepala));
+  }
+
+  .hero-teks {
+    order: 0;
+    align-content: end;
+    padding: 3rem 2rem 4rem var(--tepi);
+  }
+
+  .jemuran {
+    height: calc(100svh - var(--tinggi-kepala));
+    min-height: 34rem;
+    padding-left: 0;
+  }
+}
+
+/* 5. TENTANG ======================================================= */
+.tentang {
+  display: grid;
+  gap: 2rem;
+  margin-top: var(--jarak);
+  padding: var(--jarak) var(--tepi);
+  background: var(--nila);
+  color: var(--nila-muda);
+}
+
+.tentang h2,
+.tentang-utama {
+  color: var(--putih);
+}
+
+.tentang p {
+  max-width: 58ch;
+}
+
+.tentang .tentang-utama {
+  max-width: 26ch;
+  font-size: clamp(1.4rem, 2.6vw, 2.25rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 800px) {
+  .hero + .tentang {
+    margin-top: 0;
+  }
+
+  .tentang {
+    grid-template-columns: 5fr 7fr;
+    column-gap: 2rem;
+  }
+
+  .tentang h2 {
+    grid-row: span 2;
+  }
+}
+
+/* 6. DESAIN (PETAK) DAN FOTO BESAR ================================= */
+/* Susunan gambar dibaca langsung dari grid-template-areas:
+   huruf yang sama berarti satu gambar yang melebar. */
+.petak {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-areas:
+    "a a"
+    "b c"
+    "d d"
+    "e e"
+    "g h"
+    "f f";
+  gap: clamp(0.4rem, 1vw, 1rem);
+  margin-top: 2.5rem;
+}
+
+.petak-a { grid-area: a; }
+.petak-b { grid-area: b; }
+.petak-c { grid-area: c; }
+.petak-d { grid-area: d; }
+.petak-e { grid-area: e; }
+.petak-f { grid-area: f; }
+.petak-g { grid-area: g; }
+.petak-h { grid-area: h; }
+
+.petak a {
+  display: block;
+  height: 100%;
+  cursor: zoom-in;
+}
+
+.petak img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.petak-a img,
+.petak-f img { aspect-ratio: 1; }
+
+.petak-d img,
+.petak-e img { aspect-ratio: 2 / 1; }
+
+.unggulan {
+  display: grid;
+  margin-top: var(--jarak);
+}
+
+.unggulan img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+@media (min-width: 800px) {
+  .petak {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 22vw;
+    grid-template-areas:
+      "a a b c"
+      "a a d d"
+      "e e f f"
+      "g h f f";
+  }
+
+  .petak li {
+    min-height: 0;
+  }
+
+  .petak .petak-a img,
+  .petak .petak-d img,
+  .petak .petak-e img,
+  .petak .petak-f img,
+  .petak img {
+    aspect-ratio: auto;
+  }
+
+  .unggulan {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .unggulan img {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+/* 7. KOLEKSI (RAK GESER) =========================================== */
+.judul-baris {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.geser button {
+  width: 3rem;
+  height: 3rem;
+  background: none;
+  border: 1px solid var(--nila);
+  font-size: 1.25rem;
+}
+
+.geser button:hover:not(:disabled) {
+  background: var(--nila);
+  color: var(--putih);
+}
+
+.geser button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.rak {
+  display: flex;
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  margin: 2.5rem calc(var(--tepi) * -1) 0;
+  padding: 0 var(--tepi) 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 var(--tepi);
+}
+
+.produk {
+  flex: 0 0 clamp(14rem, 27vw, 24rem);
+  scroll-snap-align: start;
+}
+
+.produk img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.produk h3 {
+  margin-top: 1rem;
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.produk a {
+  display: inline-block;
+  padding: 0.6rem 0;
+  font-weight: 600;
+}
+
+/* 8. VIDEO DAN KLIEN =============================================== */
+.deret-video {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  margin-top: 2.5rem;
+}
+
+.deret-video video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 80svh;
+  object-fit: cover;
+  background: var(--nila);
+}
+
+.deret-klien {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem clamp(0.75rem, 1.5vw, 1.5rem);
+  margin-top: 2.5rem;
+}
+
+.deret-klien p {
+  margin-top: 0.6rem;
+}
+
+@media (min-width: 800px) {
+  .deret-klien {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .deret-klien {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* 9. KONTAK ======================================================== */
+.kontak {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: var(--jarak);
+  padding: var(--jarak) var(--tepi) 2.5rem;
+  background: var(--nila);
+  color: var(--nila-muda);
+}
+
+.kontak h2 {
+  color: var(--putih);
+}
+
+.kontak-cara {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.tombol-terang,
+.tombol-terang:hover {
+  background: var(--kunyit);
+  color: var(--nila);
+}
+
+.tombol-terang:hover {
+  background: #f0be52;
+}
+
+.kontak address {
+  font-style: normal;
+}
+
+.kontak .hak {
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 800px) {
+  .kontak {
+    grid-template-columns: 5fr 4fr 3fr;
+    column-gap: 2rem;
+  }
+
+  .kontak .hak {
+    grid-column: 1 / -1;
+    margin-top: 2rem;
+  }
+}
+
+/* 10. JENDELA GAMBAR BESAR ========================================= */
+.lihat {
+  width: min(92vw, 44rem);
+  max-height: 94svh;
+  padding: 0;
+  border: 0;
+  background: var(--putih);
+  color: var(--nila);
+}
+
+.lihat::backdrop {
+  background: rgb(27 37 80 / 0.85);
+}
+
+.lihat img {
+  width: 100%;
+  height: 76svh;
+  object-fit: cover;
+}
+
+.lihat-bawah {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+.lihat-bawah p {
+  flex: 1 1 100%;
+  font-weight: 600;
+}
+
+.lihat-bawah button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  background: none;
+  border: 1px solid var(--nila);
+}
+
+.lihat-bawah [data-tutup] {
+  margin-left: auto;
+}
+
+/* Untuk orang yang mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .kain {
+    transition: none;
+  }
+}

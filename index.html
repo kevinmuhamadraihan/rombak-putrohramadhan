@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<!--
+  ROMBAKAN HTML/CSS/JS
+  Nama brand, teks, kontak, gambar, dan video di sini hanya contoh.
+
+  Cara mengganti:
+  - Nama brand : cari kata "Selarik" di file ini
+  - Foto       : timpa file di folder img/ dengan nama yang sama
+  - Video      : timpa file di folder video/ dengan nama yang sama
+  - WhatsApp   : ubah NOMOR_WA di js/main.js, lalu nomor di bagian Kontak
+  - Warna      : ubah :root di css/style.css
+-->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selarik | Busana perempuan dari kain Nusantara</title>
+  <meta name="description" content="Selarik membuat busana perempuan dari batik, tenun, dan lurik. Lihat desain, koleksi terbaru, dan cara menghubungi kami.">
+
+  <!-- Tampilan saat tautan dibagikan. Setelah online, og:image harus alamat lengkap (https://...) -->
+  <meta property="og:title" content="Selarik">
+  <meta property="og:description" content="Busana perempuan dari kain Nusantara.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/hero-1.jpg">
+
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="lewati" href="#isi">Langsung ke isi</a>
+
+  <header class="kepala">
+    <a class="logo" href="#beranda">Selarik</a>
+    <button class="tombol-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Menu utama">
+      <a href="#tentang">Tentang</a>
+      <a href="#desain">Desain</a>
+      <a href="#koleksi">Koleksi</a>
+      <a href="#klien">Klien</a>
+      <a class="menu-kontak" href="#kontak">Hubungi kami</a>
+    </nav>
+  </header>
+
+  <main id="isi">
+
+    <!-- 1. HERO: empat lembar kain yang digantung -->
+    <section id="beranda" class="hero">
+      <div class="hero-teks">
+        <h1>Kainnya dulu, baru bajunya.</h1>
+        <p>Selarik membuat busana perempuan dari batik, tenun, dan lurik. Potongannya mengikuti motif, bukan sebaliknya.</p>
+        <a class="tombol" href="#koleksi">Lihat koleksi baru</a>
+      </div>
+      <div class="jemuran">
+        <div class="kain kain-1"><img src="img/hero-1.jpg" alt="Kain kawung putih di atas biru tua" width="900" height="1400"></div>
+        <div class="kain kain-2"><img src="img/hero-2.jpg" alt="Kain tenun ikat merah" width="900" height="1400"></div>
+        <div class="kain kain-3"><img src="img/hero-3.jpg" alt="Kain songket kuning di atas hijau" width="900" height="1400"></div>
+        <div class="kain kain-4"><img src="img/hero-4.jpg" alt="Kain parang biru di atas putih" width="900" height="1400"></div>
+      </div>
+    </section>
+
+    <!-- 2. TENTANG -->
+    <section id="tentang" class="tentang">
+      <h2>Tentang kami</h2>
+      <p class="tentang-utama">Kami bekerja dengan kain yang punya asal: siapa yang menenun, dari daerah mana, dan apa arti motifnya.</p>
+      <p>Sebelum memotong, kami membentangkan kain dan mencari bagian motif yang paling kuat. Bagian itu yang menentukan letak kerah, lengan, dan jahitan. Sisa potongan kami pakai lagi untuk tas dan aksesori.</p>
+    </section>
+
+    <!-- 3. DESAIN: klik gambar untuk memperbesar -->
+    <section id="desain" class="bagian">
+      <h2>Desain kami</h2>
+      <ul class="petak">
+        <li class="petak-a">
+          <a href="img/desain-1.jpg" data-judul="Ceplok, biru di atas putih">
+            <img src="img/desain-1.jpg" alt="Kain ceplok, biru di atas putih" width="900" height="1200" loading="lazy">
+          </a>
+        </li>
+        <li class="petak-b">
+          <a href="img/desain-2.jpg" data-judul="Lurik biru">
+            <img src="img/desain-2.jpg" alt="Kain lurik biru" width="900" height="1200" loading="lazy">
+          </a>
+        </li>
+        <li class="petak-c">
+          <a href="img/desain-3.jpg" data-judul="Jumputan merah">
+            <img src="img/desain-3.jpg" alt="Kain jumputan merah" width="900" height="1200" loading="lazy">
+          </a>
+        </li>
+        <li class="petak-d">
+          <a href="img/desain-4.jpg" data-judul="Poleng hitam putih">
+            <img src="img/desain-4.jpg" alt="Kain poleng hitam putih" width="900" height="1200" loading="lazy">
+          </a>
+        </li>
+        <li class="petak-e">
+          <a href="img/desain-5.jpg" data-judul="Tumpal cokelat soga">
+            <img src="img/desain-5.jpg" alt="Kain tumpal cokelat soga" width="900" height="1200" loading="lazy">
+          </a>
+        </li>
+        <li class="petak-f">
+          <a href="img/desain-6.jpg" data-judul="Kawung kuning kunyit">
+            <img src="img/desain-6.jpg" alt="Kain kawung kuning kunyit" width="900" height="1200" loading="lazy">
+          </a>
+        </li>
+        <li class="petak-g">
+          <a href="img/desain-7.jpg" data-judul="Tenun ikat biru">
+            <img src="img/desain-7.jpg" alt="Kain tenun ikat biru" width="900" height="1200" loading="lazy">
+          </a>
+        </li>
+        <li class="petak-h">
+          <a href="img/desain-8.jpg" data-judul="Parang hijau">
+            <img src="img/desain-8.jpg" alt="Kain parang hijau" width="900" height="1200" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. TIGA FOTO BESAR -->
+    <div class="unggulan">
+      <img src="img/unggulan-1.jpg" alt="Kain songket kuning di atas merah" width="900" height="1200" loading="lazy">
+      <img src="img/unggulan-2.jpg" alt="Kain kawung biru di atas putih" width="900" height="1200" loading="lazy">
+      <img src="img/unggulan-3.jpg" alt="Kain tumpal kuning di atas biru" width="900" height="1200" loading="lazy">
+    </div>
+
+    <!-- 5. KOLEKSI: bisa digeser ke samping -->
+    <section id="koleksi" class="bagian">
+      <div class="judul-baris">
+        <h2>Koleksi baru</h2>
+        <div class="geser" hidden>
+          <button type="button" data-geser="-1" aria-label="Geser ke kiri">&larr;</button>
+          <button type="button" data-geser="1" aria-label="Geser ke kanan">&rarr;</button>
+        </div>
+      </div>
+      <ul class="rak" tabindex="0" aria-label="Daftar koleksi baru, bisa digeser">
+        <li class="produk">
+          <img src="img/koleksi-1.jpg" alt="Kain jumputan biru tua" width="900" height="1200" loading="lazy">
+          <h3>Blus jumputan</h3>
+          <p>Jumputan biru tua</p>
+          <a href="#kontak" data-wa="Halo, saya mau tanya ukuran Blus jumputan.">Tanya ukuran</a>
+        </li>
+        <li class="produk">
+          <img src="img/koleksi-2.jpg" alt="Kain ceplok merah" width="900" height="1200" loading="lazy">
+          <h3>Jaket ceplok</h3>
+          <p>Ceplok merah</p>
+          <a href="#kontak" data-wa="Halo, saya mau tanya ukuran Jaket ceplok.">Tanya ukuran</a>
+        </li>
+        <li class="produk">
+          <img src="img/koleksi-3.jpg" alt="Kain lurik merah putih" width="900" height="1200" loading="lazy">
+          <h3>Celana lurik</h3>
+          <p>Lurik merah putih</p>
+          <a href="#kontak" data-wa="Halo, saya mau tanya ukuran Celana lurik.">Tanya ukuran</a>
+        </li>
+        <li class="produk">
+          <img src="img/koleksi-4.jpg" alt="Kain tenun ikat hijau" width="900" height="1200" loading="lazy">
+          <h3>Kimono ikat</h3>
+          <p>Tenun ikat hijau</p>
+          <a href="#kontak" data-wa="Halo, saya mau tanya ukuran Kimono ikat.">Tanya ukuran</a>
+        </li>
+        <li class="produk">
+          <img src="img/koleksi-5.jpg" alt="Kain parang cokelat soga" width="900" height="1200" loading="lazy">
+          <h3>Rok parang</h3>
+          <p>Parang cokelat soga</p>
+          <a href="#kontak" data-wa="Halo, saya mau tanya ukuran Rok parang.">Tanya ukuran</a>
+        </li>
+        <li class="produk">
+          <img src="img/koleksi-6.jpg" alt="Kain poleng biru" width="900" height="1200" loading="lazy">
+          <h3>Kemeja poleng</h3>
+          <p>Poleng biru</p>
+          <a href="#kontak" data-wa="Halo, saya mau tanya ukuran Kemeja poleng.">Tanya ukuran</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 6. VIDEO: baru diunduh saat tombol putar ditekan -->
+    <section id="video" class="bagian">
+      <h2>Kain saat bergerak</h2>
+      <div class="deret-video">
+        <video src="video/video-1.mp4" poster="video/video-1.jpg" width="540" height="960"
+          controls loop muted playsinline preload="none" aria-label="Kain kawung biru bergerak pelan"></video>
+        <video src="video/video-2.mp4" poster="video/video-2.jpg" width="540" height="960"
+          controls loop muted playsinline preload="none" aria-label="Kain tenun ikat merah bergerak pelan"></video>
+        <video src="video/video-3.mp4" poster="video/video-3.jpg" width="540" height="960"
+          controls loop muted playsinline preload="none" aria-label="Kain songket hijau bergerak pelan"></video>
+      </div>
+    </section>
+
+    <!-- 7. KLIEN -->
+    <section id="klien" class="bagian">
+      <h2>Klien kami</h2>
+      <ul class="deret-klien">
+        <li>
+          <img src="img/klien-1.jpg" alt="Foto klien 1 (gambar contoh)" width="800" height="800" loading="lazy">
+          <p>Nama klien 1</p>
+        </li>
+        <li>
+          <img src="img/klien-2.jpg" alt="Foto klien 2 (gambar contoh)" width="800" height="800" loading="lazy">
+          <p>Nama klien 2</p>
+        </li>
+        <li>
+          <img src="img/klien-3.jpg" alt="Foto klien 3 (gambar contoh)" width="800" height="800" loading="lazy">
+          <p>Nama klien 3</p>
+        </li>
+        <li>
+          <img src="img/klien-4.jpg" alt="Foto klien 4 (gambar contoh)" width="800" height="800" loading="lazy">
+          <p>Nama klien 4</p>
+        </li>
+        <li>
+          <img src="img/klien-5.jpg" alt="Foto klien 5 (gambar contoh)" width="800" height="800" loading="lazy">
+          <p>Nama klien 5</p>
+        </li>
+        <li>
+          <img src="img/klien-6.jpg" alt="Foto klien 6 (gambar contoh)" width="800" height="800" loading="lazy">
+          <p>Nama klien 6</p>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- 8. KONTAK -->
+  <footer id="kontak" class="kontak">
+    <h2>Hubungi kami</h2>
+    <div class="kontak-cara">
+      <a class="tombol tombol-terang" href="#kontak" data-wa="Halo, saya mau bertanya soal koleksi Selarik.">Kirim pesan WhatsApp</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:halo@example.com">halo@example.com</a>
+    </div>
+    <address>
+      +62 800-0000-0000<br>
+      Jalan Contoh No. 1<br>
+      Kota Contoh 00000
+    </address>
+    <p class="hak">Selarik, 2026</p>
+  </footer>
+
+  <!-- Jendela gambar besar, dibuka oleh js/main.js -->
+  <dialog class="lihat" aria-label="Gambar diperbesar">
+    <img src="data:," alt="">
+    <div class="lihat-bawah">
+      <p></p>
+      <button type="button" data-arah="-1">Sebelumnya</button>
+      <button type="button" data-arah="1">Berikutnya</button>
+      <button type="button" data-tutup>Tutup</button>
+    </div>
+  </dialog>
+</body>
+
+</html>
