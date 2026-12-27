@@ -1,5 +1,6 @@
 /* Halaman tetap lengkap tanpa file ini. JavaScript hanya mengatur:
-   1. Menu di HP   2. Jendela foto besar */
+   1. Menu di HP            2. Jendela foto besar
+   3. Foto muncul saat digulir   4. Video berputar saat terlihat */
 
 // 1. MENU DI HP ------------------------------------------------------
 const tombolMenu = document.querySelector(".tombol-menu");
@@ -29,7 +30,7 @@ document.addEventListener("keydown", (e) => {
 // 2. JENDELA FOTO BESAR ----------------------------------------------
 const jendela = document.querySelector(".lihat");
 const fotoBesar = jendela.querySelector("img");
-let daftar = []; // foto-foto di galeri yang sedang dibuka
+let daftar = []; // foto-foto di kelompok yang sedang dibuka
 let urutan = 0;
 
 function tampilkan(i) {
@@ -38,8 +39,8 @@ function tampilkan(i) {
   fotoBesar.alt = daftar[urutan].querySelector("img").alt;
 }
 
-document.querySelectorAll(".galeri").forEach((galeri) => {
-  const tautan = [...galeri.querySelectorAll("a")];
+document.querySelectorAll(".foto").forEach((kumpulan) => {
+  const tautan = [...kumpulan.querySelectorAll("a")];
   tautan.forEach((a, i) => {
     a.addEventListener("click", (e) => {
       e.preventDefault();
@@ -61,3 +62,29 @@ jendela.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft") tampilkan(urutan - 1);
   if (e.key === "ArrowRight") tampilkan(urutan + 1);
 });
+
+// 3. FOTO MUNCUL SAAT DIGULIR ----------------------------------------
+const pengamatFoto = new IntersectionObserver((daftarMasuk) => {
+  daftarMasuk.filter((m) => m.isIntersecting).forEach((m, i) => {
+    m.target.style.setProperty("--urut", i); // foto berikutnya menyusul sedikit
+    m.target.classList.add("tampak");
+    pengamatFoto.unobserve(m.target);
+  });
+}, { threshold: 0.1 });
+
+document.documentElement.classList.add("siap");
+document.querySelectorAll(".foto li").forEach((li) => pengamatFoto.observe(li));
+
+// 4. VIDEO BERPUTAR SAAT TERLIHAT ------------------------------------
+// Tidak otomatis kalau pengguna mematikan animasi atau menghemat data
+const hemat = navigator.connection?.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!hemat) {
+  const pengamatVideo = new IntersectionObserver((daftarMasuk) => {
+    daftarMasuk.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) target.play().catch(() => {}); // browser boleh menolak
+      else target.pause();
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll("video").forEach((v) => pengamatVideo.observe(v));
+}
